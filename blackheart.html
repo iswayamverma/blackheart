@@ -1121,6 +1121,7 @@ function renderTracks() {
 function selectTrack(i) {
   activeTrack = i;
   isPlaying = true;
+  document.querySelector('.audio-player').classList.add('is-playing');
   currentProgress = 0;
   document.getElementById('playerName').textContent = tracks[i].name;
   document.getElementById('playerSub').textContent = tracks[i].meta;
@@ -1131,6 +1132,7 @@ function selectTrack(i) {
 
 function togglePlay() {
   isPlaying = !isPlaying;
+  document.querySelector('.audio-player').classList.toggle('is-playing', isPlaying);
   document.getElementById('playBtn').innerHTML = isPlaying ? '&#9646;&#9646;' : '&#9654;';
   if (isPlaying) startProgress(); else stopProgress();
   renderTracks();
