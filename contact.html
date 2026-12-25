@@ -600,7 +600,7 @@ footer {
     <li><a href="blackheart.html#about">About</a></li>
 <li><a href="blackheart.html#music">Music</a></li>
 <li><a href="blackheart.html#events">Events</a></li>
-<li><a href="merch.html">Merch</a></li>
+<li><a href="blackheart.html#merch">Merch</a></li>
 <li><a href="gallery.html">Gallery</a></li>
 <li><a href="contact.html" class="active">Contact</a></li>
   </ul>
@@ -812,6 +812,9 @@ footer {
 window.addEventListener('scroll', () => {
   document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
 });
+
+const merchSubject = new URLSearchParams(window.location.search).get('subject');
+if (merchSubject) document.getElementById('fsubject').value = merchSubject;
 
 // ─── HAMBURGER ───
 const hamburger = document.getElementById('hamburger');
